@@ -5,6 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Marco Bombieri, Ph.D. · Agentic AI and NLP Researcher</title>
 <meta name="description" content="Marco Bombieri, Assistant Professor at DISI, University of Trento. Research on LLM-based Agentic AI, Natural Language Processing and Trustworthy AI.">
+<script>
+  // Apply saved theme before rendering (default: light)
+  try { if (localStorage.getItem("theme") === "dark") document.documentElement.dataset.theme = "dark"; } catch (e) {}
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@300;400;600;700&family=Source+Code+Pro:wght@500&display=swap" rel="stylesheet">
@@ -16,11 +20,33 @@
     --accent: #1b5e3b;      /* dark green */
     --accent-soft: #e8f2ec;
     --bg-soft: #fafafa;
+    --bg: #fff;
+    --nav-bg: rgba(255,255,255,.97);
+    --on-accent: #fff;
+    --underline: #c8c8c8;
+    --soon-bg: #fff4d6;
+    --soon-fg: #8a5a00;
   }
+  [data-theme="dark"] {
+    --text: #e4e4e4;
+    --muted: #9a9a9a;
+    --line: #333;
+    --accent: #6fcf97;      /* light green, readable on dark */
+    --accent-soft: #1d3327;
+    --bg-soft: #1e1e1e;
+    --bg: #141414;
+    --nav-bg: rgba(20,20,20,.97);
+    --on-accent: #0f1f16;
+    --underline: #555;
+    --soon-bg: #3a2e10;
+    --soon-fg: #f0c060;
+    color-scheme: dark;
+  }
+  [data-theme="dark"] .profile img { filter: brightness(.92); }
   * { box-sizing: border-box; }
   html { scroll-behavior: smooth; }
   body {
-    margin: 0; background: #fff; color: var(--text);
+    margin: 0; background: var(--bg); color: var(--text);
     font: 16px/1.6 "Source Sans 3", "Helvetica Neue", Arial, sans-serif;
   }
   a { color: var(--accent); text-decoration: none; }
@@ -29,7 +55,7 @@
   .mono { font-family: "Source Code Pro", ui-monospace, Menlo, monospace; font-size: .85em; }
 
   /* ---------- navbar ---------- */
-  nav { position: sticky; top: 0; z-index: 10; background: rgba(255,255,255,.97); border-bottom: 1px solid var(--line); }
+  nav { position: sticky; top: 0; z-index: 10; background: var(--nav-bg); border-bottom: 1px solid var(--line); }
   nav .inner { max-width: 900px; margin: 0 auto; padding: 0 20px; display: flex; align-items: center; gap: 2px; overflow-x: auto; white-space: nowrap; }
   nav .brand { margin-right: auto; padding: 12px 14px 12px 0; color: var(--text); font-weight: 400; font-size: 17px; }
   nav .brand b { font-weight: 700; }
@@ -71,7 +97,7 @@
   .meta b { font-weight: 600; }
   .tags { margin-top: 4px; display: flex; flex-wrap: wrap; gap: 6px; }
   .tag { font-size: 12.5px; padding: 0 8px; border-radius: 3px; background: var(--accent-soft); color: var(--accent); }
-  .badge { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; padding: 1px 6px; border-radius: 3px; background: var(--accent); color: #fff; margin-left: 6px; vertical-align: 2px; }
+  .badge { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; padding: 1px 6px; border-radius: 3px; background: var(--accent); color: var(--on-accent); margin-left: 6px; vertical-align: 2px; }
   .row ul { margin: 4px 0; padding-left: 20px; }
 
   ul.list { margin: 0; padding-left: 20px; }
@@ -87,28 +113,35 @@
 
   /* publications */
   .toolbar { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 4px; align-items: center; }
-  .toolbar button { font: inherit; font-size: 14px; cursor: pointer; padding: 3px 11px; border-radius: 4px; border: 1px solid var(--line); background: #fff; color: var(--text); }
-  .toolbar button.on { background: var(--accent); border-color: var(--accent); color: #fff; }
-  .toolbar input { font: inherit; font-size: 14px; flex: 1; min-width: 180px; padding: 3px 10px; border-radius: 4px; border: 1px solid var(--line); }
+  .toolbar button { font: inherit; font-size: 14px; cursor: pointer; padding: 3px 11px; border-radius: 4px; border: 1px solid var(--line); background: var(--bg); color: var(--text); }
+  .toolbar button.on { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+  .toolbar input { font: inherit; font-size: 14px; flex: 1; min-width: 180px; padding: 3px 10px; border-radius: 4px; border: 1px solid var(--line); background: var(--bg); color: var(--text); }
   .toolbar input:focus { outline: none; border-color: var(--accent); }
   #pubcount { font-size: 14px; color: var(--muted); }
   .pubgroup[hidden], .pubs li[hidden] { display: none; }
   ol.pubs { margin: 0; padding: 0; list-style: none; }
   ol.pubs li { display: grid; grid-template-columns: 118px 1fr; gap: 14px; padding: 10px 0; border-bottom: 1px dotted var(--line); font-size: 15px; line-height: 1.5; }
   ol.pubs li:last-child { border-bottom: 0; }
-  .vb { align-self: start; text-align: center; font-size: 12px; font-weight: 700; color: #fff; background: var(--accent); border-radius: 3px; padding: 3px 4px; line-height: 1.3; }
+  .vb { align-self: start; text-align: center; font-size: 12px; font-weight: 700; color: var(--on-accent); background: var(--accent); border-radius: 3px; padding: 3px 4px; line-height: 1.3; }
   .pt { font-weight: 600; display: block; }
-  .me { font-weight: 700; text-decoration: underline; text-decoration-color: #c8c8c8; text-underline-offset: 2px; }
+  .me { font-weight: 700; text-decoration: underline; text-decoration-color: var(--underline); text-underline-offset: 2px; }
   .venue { font-style: italic; }
   .lnk { display: inline-block; font-size: 12px; font-weight: 600; padding: 0 7px; margin-left: 4px; border: 1px solid var(--accent); border-radius: 3px; line-height: 1.6; white-space: nowrap; }
-  .lnk:hover { background: var(--accent); color: #fff; text-decoration: none; }
-  .soon { font-size: 11px; font-weight: 700; text-transform: uppercase; padding: 0 6px; border-radius: 3px; background: #fff4d6; color: #8a5a00; margin-left: 4px; }
+  .lnk:hover { background: var(--accent); color: var(--on-accent); text-decoration: none; }
+  .soon { font-size: 11px; font-weight: 700; text-transform: uppercase; padding: 0 6px; border-radius: 3px; background: var(--soon-bg); color: var(--soon-fg); margin-left: 4px; }
 
   .contact { display: flex; flex-wrap: wrap; gap: 12px; }
-  .cbtn { display: inline-flex; align-items: center; gap: 10px; padding: 11px 20px; border-radius: 6px; font-weight: 600; font-size: 16px; background: var(--accent); color: #fff; border: 1px solid var(--accent); }
-  .cbtn:nth-child(2) { background: #fff; color: var(--accent); }
+  .cbtn { display: inline-flex; align-items: center; gap: 10px; padding: 11px 20px; border-radius: 6px; font-weight: 600; font-size: 16px; background: var(--accent); color: var(--on-accent); border: 1px solid var(--accent); }
+  .cbtn:nth-child(2) { background: var(--bg); color: var(--accent); }
   .cbtn:hover { text-decoration: none; filter: brightness(1.1); }
   .cbtn svg { width: 18px; height: 18px; }
+
+  .theme-btn { flex: none; margin-left: 8px; width: 34px; height: 34px; display: inline-flex; align-items: center; justify-content: center; border: 1px solid var(--line); border-radius: 6px; background: transparent; color: var(--muted); cursor: pointer; padding: 0; }
+  .theme-btn:hover { color: var(--accent); border-color: var(--accent); }
+  .theme-btn svg { width: 17px; height: 17px; }
+  .theme-btn .sun { display: none; }
+  [data-theme="dark"] .theme-btn .sun { display: block; }
+  [data-theme="dark"] .theme-btn .moon { display: none; }
 
   footer { border-top: 1px solid var(--line); }
   footer .inner { max-width: 900px; margin: 0 auto; padding: 18px 20px; font-size: 14px; color: var(--muted); display: flex; flex-wrap: wrap; gap: 6px 20px; justify-content: space-between; }
@@ -137,6 +170,10 @@
   <a class="l" href="#activities">service</a>
   <a class="l" href="#awards">awards</a>
   <a class="l" href="#contact">contact</a>
+  <button class="theme-btn" id="theme-toggle" type="button" aria-label="Switch to dark mode" title="Switch to dark mode">
+    <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+    <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+  </button>
 </div></nav>
 
 <main id="top">
@@ -794,6 +831,21 @@
     const u = ["bombieri", "marco"].join(""), d = ["gmail", "com"].join(".");
     window.location.href = "mai" + "lto:" + u + "@" + d;
   }));
+  // Light/dark theme toggle (choice saved in localStorage)
+  const themeBtn = document.getElementById("theme-toggle");
+  function syncThemeBtn() {
+    const dark = document.documentElement.dataset.theme === "dark";
+    const label = dark ? "Switch to light mode" : "Switch to dark mode";
+    themeBtn.setAttribute("aria-label", label); themeBtn.title = label;
+  }
+  themeBtn.addEventListener("click", () => {
+    const dark = document.documentElement.dataset.theme !== "dark";
+    if (dark) document.documentElement.dataset.theme = "dark";
+    else delete document.documentElement.dataset.theme;
+    try { localStorage.setItem("theme", dark ? "dark" : "light"); } catch (e) {}
+    syncThemeBtn();
+  });
+  syncThemeBtn();
   document.getElementById("yr").textContent = new Date().getFullYear();
 </script>
 </body>
