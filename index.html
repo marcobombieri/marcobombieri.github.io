@@ -1,0 +1,800 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Marco Bombieri, Ph.D. · Agentic AI and NLP Researcher</title>
+<meta name="description" content="Marco Bombieri, Assistant Professor at DISI, University of Trento. Research on LLM-based Agentic AI, Natural Language Processing and Trustworthy AI.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@300;400;600;700&family=Source+Code+Pro:wght@500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --text: #222;
+    --muted: #666;
+    --line: #e6e6e6;
+    --accent: #1b5e3b;      /* dark green */
+    --accent-soft: #e8f2ec;
+    --bg-soft: #fafafa;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0; background: #fff; color: var(--text);
+    font: 16px/1.6 "Source Sans 3", "Helvetica Neue", Arial, sans-serif;
+  }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  em { font-style: italic; }
+  .mono { font-family: "Source Code Pro", ui-monospace, Menlo, monospace; font-size: .85em; }
+
+  /* ---------- navbar ---------- */
+  nav { position: sticky; top: 0; z-index: 10; background: rgba(255,255,255,.97); border-bottom: 1px solid var(--line); }
+  nav .inner { max-width: 900px; margin: 0 auto; padding: 0 20px; display: flex; align-items: center; gap: 2px; overflow-x: auto; white-space: nowrap; }
+  nav .brand { margin-right: auto; padding: 12px 14px 12px 0; color: var(--text); font-weight: 400; font-size: 17px; }
+  nav .brand b { font-weight: 700; }
+  nav a.l { color: var(--muted); font-size: 15px; padding: 12px 9px; }
+  nav a.l:hover, nav a.l.active { color: var(--accent); text-decoration: none; }
+
+  main { max-width: 900px; margin: 0 auto; padding: 36px 20px 70px; }
+
+  /* ---------- profile ---------- */
+  .profile { display: grid; grid-template-columns: 1fr 200px; gap: 36px; align-items: start; }
+  .profile h1 { font-size: 36px; font-weight: 300; margin: 0 0 4px; letter-spacing: -.01em; }
+  .profile h1 b { font-weight: 700; }
+  .profile .role { font-size: 18px; margin: 0; }
+  .profile .aff { color: var(--muted); margin: 2px 0 16px; }
+  .profile img { width: 200px; height: 210px; object-fit: cover; border-radius: 6px; border: 1px solid var(--line); }
+  .profile .metrics { font-size: 14.5px; color: var(--muted); margin-top: 14px; }
+  .profile .metrics b { color: var(--text); }
+  .iconlinks { display: flex; flex-wrap: wrap; gap: 6px 16px; margin-top: 4px; font-size: 15px; }
+  .iconlinks a { display: inline-flex; align-items: center; gap: 6px; }
+  .iconlinks svg { width: 16px; height: 16px; }
+  .interests { margin-top: 14px; display: flex; flex-wrap: wrap; gap: 6px; }
+  .interests span { font-size: 13.5px; padding: 2px 10px; border: 1px solid var(--line); border-radius: 4px; background: var(--bg-soft); }
+
+  /* ---------- sections ---------- */
+  section { margin-top: 44px; scroll-margin-top: 60px; }
+  h2 { font-size: 24px; font-weight: 600; margin: 0 0 14px; padding-bottom: 6px; border-bottom: 1px solid var(--line); }
+  h3 { font-size: 17px; font-weight: 600; color: var(--accent); margin: 26px 0 8px; }
+  p { margin: 0 0 12px; }
+  .panel { }
+  .panel.pad { }
+  sup a { font-size: 11px; }
+
+  .row { display: grid; grid-template-columns: 150px 1fr; gap: 18px; padding: 9px 0; border-bottom: 1px dotted var(--line); }
+  .row:last-child { border-bottom: 0; }
+  .date { font-size: 14.5px; color: var(--muted); font-variant-numeric: tabular-nums; padding-top: 1px; }
+  .title { font-weight: 600; }
+  .sub { color: var(--muted); }
+  .meta { font-size: 15px; }
+  .meta b { font-weight: 600; }
+  .tags { margin-top: 4px; display: flex; flex-wrap: wrap; gap: 6px; }
+  .tag { font-size: 12.5px; padding: 0 8px; border-radius: 3px; background: var(--accent-soft); color: var(--accent); }
+  .badge { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; padding: 1px 6px; border-radius: 3px; background: var(--accent); color: #fff; margin-left: 6px; vertical-align: 2px; }
+  .row ul { margin: 4px 0; padding-left: 20px; }
+
+  ul.list { margin: 0; padding-left: 20px; }
+  ul.list li { padding: 4px 0; }
+  ul.list li::marker { color: var(--accent); }
+
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0 30px; }
+  .skill h4 { margin: 14px 0 6px; font-size: 16px; }
+  .skill ul { margin: 0; padding-left: 20px; }
+  .pills { display: flex; flex-wrap: wrap; gap: 6px; }
+  .pill { font-size: 14px; padding: 1px 9px; border-radius: 4px; background: var(--bg-soft); border: 1px solid var(--line); }
+
+
+  /* publications */
+  .toolbar { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 4px; align-items: center; }
+  .toolbar button { font: inherit; font-size: 14px; cursor: pointer; padding: 3px 11px; border-radius: 4px; border: 1px solid var(--line); background: #fff; color: var(--text); }
+  .toolbar button.on { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .toolbar input { font: inherit; font-size: 14px; flex: 1; min-width: 180px; padding: 3px 10px; border-radius: 4px; border: 1px solid var(--line); }
+  .toolbar input:focus { outline: none; border-color: var(--accent); }
+  #pubcount { font-size: 14px; color: var(--muted); }
+  .pubgroup[hidden], .pubs li[hidden] { display: none; }
+  ol.pubs { margin: 0; padding: 0; list-style: none; }
+  ol.pubs li { display: grid; grid-template-columns: 118px 1fr; gap: 14px; padding: 10px 0; border-bottom: 1px dotted var(--line); font-size: 15px; line-height: 1.5; }
+  ol.pubs li:last-child { border-bottom: 0; }
+  .vb { align-self: start; text-align: center; font-size: 12px; font-weight: 700; color: #fff; background: var(--accent); border-radius: 3px; padding: 3px 4px; line-height: 1.3; }
+  .pt { font-weight: 600; display: block; }
+  .me { font-weight: 700; text-decoration: underline; text-decoration-color: #c8c8c8; text-underline-offset: 2px; }
+  .venue { font-style: italic; }
+  .lnk { display: inline-block; font-size: 12px; font-weight: 600; padding: 0 7px; margin-left: 4px; border: 1px solid var(--accent); border-radius: 3px; line-height: 1.6; white-space: nowrap; }
+  .lnk:hover { background: var(--accent); color: #fff; text-decoration: none; }
+  .soon { font-size: 11px; font-weight: 700; text-transform: uppercase; padding: 0 6px; border-radius: 3px; background: #fff4d6; color: #8a5a00; margin-left: 4px; }
+
+  .contact { display: flex; flex-wrap: wrap; gap: 12px; }
+  .cbtn { display: inline-flex; align-items: center; gap: 10px; padding: 11px 20px; border-radius: 6px; font-weight: 600; font-size: 16px; background: var(--accent); color: #fff; border: 1px solid var(--accent); }
+  .cbtn:nth-child(2) { background: #fff; color: var(--accent); }
+  .cbtn:hover { text-decoration: none; filter: brightness(1.1); }
+  .cbtn svg { width: 18px; height: 18px; }
+
+  footer { border-top: 1px solid var(--line); }
+  footer .inner { max-width: 900px; margin: 0 auto; padding: 18px 20px; font-size: 14px; color: var(--muted); display: flex; flex-wrap: wrap; gap: 6px 20px; justify-content: space-between; }
+
+  @media (max-width: 720px) {
+    .profile { grid-template-columns: 1fr; }
+    .profile img { order: -1; width: 140px; height: 147px; }
+    .row { grid-template-columns: 1fr; gap: 0; }
+    .grid2 { grid-template-columns: 1fr; }
+    ol.pubs li { grid-template-columns: 1fr; gap: 4px; }
+    .vb { justify-self: start; padding: 1px 8px; }
+  }
+</style>
+</head>
+<body>
+
+<nav><div class="inner">
+  <a class="brand" href="#top"><b>Marco</b> Bombieri</a>
+  <a class="l" href="#about">bio</a>
+  <a class="l" href="#publications">publications</a>
+  <a class="l" href="#education">education</a>
+  <a class="l" href="#experience">research</a>
+  <a class="l" href="#teaching">teaching</a>
+  <a class="l" href="#projects">projects</a>
+  <a class="l" href="#skills">skills</a>
+  <a class="l" href="#activities">service</a>
+  <a class="l" href="#awards">awards</a>
+  <a class="l" href="#contact">contact</a>
+</div></nav>
+
+<main id="top">
+
+<div class="profile">
+  <div>
+    <h1><b>Marco</b> Bombieri, Ph.D.</h1>
+    <p class="role">Assistant Professor (RTD-A) · Agentic AI and NLP Researcher</p>
+    <p class="aff">Department of Information Engineering and Computer Science (DISI), University of Trento, Italy</p>
+    <p>I work on <strong>Large Language Models</strong> and <strong>LLM-based autonomous agents</strong>: how to build them, how to evaluate them, and how to make them safe, robust and fair. Before Trento, I did my Ph.D. within the ERC project <em>Autonomous Robotic Surgery</em> and postdoctoral research at the University of Verona and the University of Mannheim.</p>
+    <div class="iconlinks">
+      <a href="#contact" class="js-mail"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>Email</a>
+      <a href="https://www.linkedin.com/in/marco-bombieri-622169219/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.75h4V21H3V9.75Zm6.5 0h3.8v1.55h.06c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.77 2.65 4.77 6.1V21h-4v-4.98c0-1.19-.02-2.72-1.66-2.72-1.66 0-1.92 1.3-1.92 2.63V21h-4V9.75Z"/></svg>LinkedIn</a>
+      <a href="https://webapps.unitn.it/du/en/Persona/PER0301806/Didattica" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10 12 4l9 6"/><path d="M5 10v9h14v-9"/><path d="M9 19v-5h6v5"/></svg>UniTN</a>
+      <a href="https://mrcaslab.hsites.harvard.edu/people/marco-bombieri-phd" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>Harvard MRCAS Lab</a>
+      <a href="#publications"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h7M9 17h7"/></svg>Publications</a>
+    </div>
+    <div class="interests">
+      <span>Agentic AI</span><span>Natural Language Processing</span><span>Large Language Models</span><span>Multi-agent systems</span><span>Trustworthy AI</span><span>AI safety</span><span>Bias &amp; fairness</span><span>AI in medicine</span>
+    </div>
+    <p class="metrics"><b>31</b> research outputs · <b>MSCA 2024 Seal of Excellence</b></p>
+  </div>
+  <img src="photo.png" alt="Portrait of Marco Bombieri" width="200" height="210">
+</div>
+
+
+<!-- ===================== ABOUT ===================== -->
+<section id="about">
+  <h2>Bio</h2>
+  <div class="panel pad">
+    <p><strong>Current affiliation and main active collaborations.</strong> Dr. Marco Bombieri is an Assistant Professor (RTD-A) at the Department of Information Engineering and Computer Science (DISI) at the <a href="https://webapps.unitn.it/du/en/Persona/PER0301806/Didattica" target="_blank" rel="noopener">University of Trento</a>, Italy. His research focuses on <em>Artificial Intelligence</em>, <em>Natural Language Processing</em>, <em>LLM-based Agentic AI</em>, and <em>Trustworthy AI</em>, with particular emphasis on Large Language Models (LLMs), autonomous multi-agent systems, AI safety, robustness, and bias detection and mitigation. He is an international collaborator of the <a href="https://mrcaslab.hsites.harvard.edu/people/marco-bombieri-phd" target="_blank" rel="noopener">Medical Robotics and Computer-Assisted Surgery Lab at Harvard Medical School</a> and a collaborator of the <a href="https://metropolis.scienze.univr.it/team/" target="_blank" rel="noopener">ALTAIR Robotics Lab</a> at the University of Verona. He is a member of the <a href="https://daih.eu/people/" target="_blank" rel="noopener">Digital Arena for Inclusive Humanities (DAIH) Research Center</a> at the University of Verona and he has active international research collaborations with the <a href="https://www.uni-mannheim.de/nachhaltigkeit/in-der-forschung/gastwissenschaftler-innenprogramm/" target="_blank" rel="noopener">Data and Web Science Group at the University of Mannheim</a>, Germany. He also collaborates with the University of Bologna and the European Commission on the <a href="https://eusair-project.eu/" target="_blank" rel="noopener">EUSAiR project</a>, focusing on the compliance of Agentic AI systems with the EU AI Act.</p>
+    <p><strong>Academic recognition and education.</strong> In 2025, he received the <em>Marie Skłodowska-Curie Actions Seal of Excellence</em> for his D-AI-VERSITY proposal on inclusive NLP and Agentic AI. He obtained his Ph.D. in Computer Science in 2023 within the ERC-funded Autonomous Robotic Surgery project, developing AI methods for procedural knowledge extraction and medical workflow automation.</p>
+    <p><strong>Teaching experience.</strong> His current teaching activities at the University of Trento focus on <em>Autonomous Software Agents</em>, <em>Artificial Intelligence in Medicine</em> and <em>Software Engineering</em>. Previously, he served as lecturer and course coordinator for <em>Social Media Technologies (Informatics)</em> at the University of Verona. His international teaching experience includes serving as Teaching Assistant for <em>Introduction to Data Science</em> and delivering seminars on <em>Ethical Development of LLMs</em> at the University of Mannheim, Germany. He has also accumulated several years of teaching assistance and laboratory instruction in <em>Computer Programming with Laboratory</em> at the University of Verona.</p>
+    <p><strong>Main scientific services.</strong> He actively contributes to the international AI research community as Chair and Co-Chair of international conferences, workshops, and scientific tracks, Guest Editor of two international journal special issues, Program Committee member of numerous AI conferences and workshops, and reviewer for leading international scientific journals. Further details are provided in the following sections.</p>
+  </div>
+</section>
+
+<!-- ===================== PUBLICATIONS ===================== -->
+<section id="publications">
+  <h2>Research Publications</h2>
+
+  <div class="toolbar">
+    <button class="on" data-f="all">All</button>
+    <button data-f="journal">Journal articles</button>
+    <button data-f="conf">Conference proceedings</button>
+    <button data-f="chapter">Book chapters</button>
+    <button data-f="editorial">Editorial messages</button>
+    <input id="q" type="search" placeholder="Search title, author, venue…" aria-label="Search publications">
+    <span id="pubcount"></span>
+  </div>
+
+  <div class="pubgroup" data-g="journal">
+    <h3>Journal articles</h3>
+    <div class="panel"><ol class="pubs">
+      <li><span class="vb">IEEE Access</span><div><span class="me">M. Bombieri</span>, S. Gupta, B. Crispo, and P. Giorgini.<span class="pt">From social to agent engineering: The emerging risks of autonomy, delegation, and operative power</span><span class="venue">IEEE Access</span>, 2026. <span class="soon">to appear</span></div></li>
+      <li><span class="vb">ACM TIST</span><div><span class="me">M. Bombieri</span>, P. Fiorini, S. P. Ponzetto, and M. Rospocher.<span class="pt">Do LLMs dream of ontologies?</span><span class="venue">ACM Trans. Intell. Syst. Technol.</span>, vol. 17, no. 6, 130:1–130:23, 2026. <a class="lnk" href="https://doi.org/10.1145/3725852" target="_blank" rel="noopener">DOI ↗</a></div></li>
+      <li><span class="vb">ACM TIST</span><div><span class="me">M. Bombieri</span>, S. P. Ponzetto, and M. Rospocher.<span class="pt">Shiny stories, hidden struggles: Investigating the representation of disability through the lens of LLMs</span><span class="venue">ACM Trans. Intell. Syst. Technol.</span>, Apr. 2026, ISSN: 2157-6904. <a class="lnk" href="https://doi.org/10.1145/3806202" target="_blank" rel="noopener">DOI ↗</a></div></li>
+      <li><span class="vb">IEEE T-MRB</span><div>D. Fruet, <span class="me">M. Bombieri</span>, E. Ordali, <em>et al.</em><span class="pt">Cognitive digital twins in surgery: Insights from an international multidisciplinary workshop</span><span class="venue">IEEE Transactions on Medical Robotics and Bionics</span>, pp. 1–12, 2026. <a class="lnk" href="https://doi.org/10.1109/TMRB.2026.3742591" target="_blank" rel="noopener">DOI ↗</a></div></li>
+      <li><span class="vb">IUL Research</span><div>D. Ianes, S. Cramerotti, M. Rospocher, <span class="me">M. Bombieri</span>, and B. Zagni.<span class="pt">Le voci dell'inclusione: Scoprirle e analizzarle con ai e analisi statistiche</span><span class="venue">IUL Research</span>, 2026. <a class="lnk" href="https://doi.org/10.57568/iulresearch.v7i13.832" target="_blank" rel="noopener">DOI ↗</a></div></li>
+      <li><span class="vb">IEEE T-MRB</span><div>A. Roberti, <span class="me">M. Bombieri</span>, D. Meli, and R. Muradore.<span class="pt">Semantic-based autonomous context tracking in cognitive robotic surgery</span><span class="venue">IEEE Transactions on Medical Robotics and Bionics</span>, vol. 8, no. 3, pp. 1152–1160, 2026. <a class="lnk" href="https://doi.org/10.1109/TMRB.2026.3712828" target="_blank" rel="noopener">DOI ↗</a></div></li>
+      <li><span class="vb">IEEE T-MRB</span><div><span class="me">M. Bombieri</span>, A. Huaulmé, K. Cleary, <em>et al.</em><span class="pt">Interdisciplinary dialogues on surgical data science: Revising its benefits for surgical stakeholders and patients</span><span class="venue">IEEE Transactions on Medical Robotics and Bionics</span>, pp. 1–1, 2025. <a class="lnk" href="https://doi.org/10.1109/TMRB.2025.3643994" target="_blank" rel="noopener">DOI ↗</a></div></li>
+      <li><span class="vb">IEEE Access</span><div><span class="me">M. Bombieri</span>, S. Paolo Ponzetto, and M. Rospocher.<span class="pt">The dangerous effects of a frustratingly easy LLMs jailbreak attack</span><span class="venue">IEEE Access</span>, vol. 13, pp. 126 418–126 431, 2025. <a class="lnk" href="https://doi.org/10.1109/ACCESS.2025.3589112" target="_blank" rel="noopener">DOI ↗</a></div></li>
+      <li><span class="vb">Information</span><div><span class="me">M. Bombieri</span> and M. Rospocher.<span class="pt">Mining impersonification bias in LLMs via survey filling</span><span class="venue">Inf.</span>, vol. 16, no. 11, p. 931, 2025. <a class="lnk" href="https://doi.org/10.3390/INFO16110931" target="_blank" rel="noopener">DOI ↗</a></div></li>
+      <li><span class="vb">IJDSA</span><div><span class="me">M. Bombieri</span>, M. Rospocher, S. P. Ponzetto, and P. Fiorini.<span class="pt">Surgicberta: A pre-trained language model for procedural surgical language</span><span class="venue">Int. J. Data Sci. Anal.</span>, vol. 18, no. 1, pp. 69–81, 2024. <a class="lnk" href="https://doi.org/10.1007/S41060-023-00433-5" target="_blank" rel="noopener">DOI ↗</a></div></li>
+      <li><span class="vb">LRE</span><div><span class="me">M. Bombieri</span>, M. Rospocher, S. P. Ponzetto, and P. Fiorini.<span class="pt">The robotic-surgery propositional bank</span><span class="venue">Lang. Resour. Evaluation</span>, vol. 58, no. 3, pp. 1043–1071, 2024. <a class="lnk" href="https://doi.org/10.1007/S10579-023-09668-X" target="_blank" rel="noopener">DOI ↗</a></div></li>
+      <li><span class="vb">Appl. Intell.</span><div><span class="me">M. Bombieri</span>, D. Meli, D. Dall'Alba, M. Rospocher, and P. Fiorini.<span class="pt">Mapping natural language procedures descriptions to linear temporal logic templates: An application in the surgical robotic domain</span><span class="venue">Appl. Intell.</span>, vol. 53, no. 22, pp. 26 351–26 363, 2023. <a class="lnk" href="https://doi.org/10.1007/S10489-023-04882-0" target="_blank" rel="noopener">DOI ↗</a></div></li>
+      <li><span class="vb">CIBM</span><div><span class="me">M. Bombieri</span>, M. Rospocher, S. P. Ponzetto, and P. Fiorini.<span class="pt">Machine understanding surgical actions from intervention procedure textbooks</span><span class="venue">Comput. Biol. Medicine</span>, vol. 152, p. 106 415, 2023. <a class="lnk" href="https://doi.org/10.1016/J.COMPBIOMED.2022.106415" target="_blank" rel="noopener">DOI ↗</a></div></li>
+      <li><span class="vb">IEEE RAM</span><div>E. Tagliabue, <span class="me">M. Bombieri</span>, P. Fiorini, and D. Dall'Alba.<span class="pt">Autonomous robotic surgical systems: Needing common sense to achieve higher levels of autonomy [opinion]</span><span class="venue">IEEE Robotics Autom. Mag.</span>, vol. 30, no. 3, pp. 149–163, 2023. <a class="lnk" href="https://doi.org/10.1109/MRA.2023.3281269" target="_blank" rel="noopener">DOI ↗</a></div></li>
+      <li><span class="vb">IJCARS</span><div><span class="me">M. Bombieri</span>, M. Rospocher, D. Dall'Alba, and P. Fiorini.<span class="pt">Automatic detection of procedural knowledge in robotic-assisted surgical texts</span><span class="venue">Int. J. Comput. Assist. Radiol. Surg.</span>, vol. 16, no. 8, pp. 1287–1295, 2021. <a class="lnk" href="https://doi.org/10.1007/S11548-021-02370-9" target="_blank" rel="noopener">DOI ↗</a></div></li>
+    </ol></div>
+  </div>
+
+  <div class="pubgroup" data-g="conf">
+    <h3>Conference proceedings</h3>
+    <div class="panel"><ol class="pubs">
+      <li><span class="vb">AIxSE 2026</span><div>P. Giorgini, M. Robol, and <span class="me">M. Bombieri</span>.<span class="pt">Deliveroo.js: Teaching autonomous software agents through competitive challenges</span>in <span class="venue">IEEE Artificial Intelligence x Software Engineering 2026, Laguna Hills, California, USA</span>, IEEE, December 7-9, 2026. <span class="soon">to appear</span></div></li>
+      <li><span class="vb">JURIX 2026</span><div>I. Hmiddou, Y. Yousefi, C. D. Florio, <em>et al.</em><span class="pt">A structural socio-technical compliance procedure for agentic AI systems: ReflectOR's iterative sandboxing under the EU AI Act</span>in <span class="venue">The 39th International Conference on Legal Knowledge and Information Systems, 8-10th of December 2026, Toulouse, France</span>. <span class="soon">to appear</span></div></li>
+      <li><span class="vb">CLiC-it 2026</span><div>M. Rospocher and <span class="me">M. Bombieri</span>.<span class="pt">Plausible but different: Comparing human and llm-simulated open-ended survey responses in italian</span>in <span class="venue">Proceedings of the Twelfth Italian Conference on Computational Linguistics (CLiC-it 2026) Palermo, Italy September 14-16, 2026</span>. <span class="soon">to appear</span></div></li>
+      <li><span class="vb">PAAMS</span><div>L. Zanolo, <span class="me">M. Bombieri</span>, M. Robol, and P. Giorgini.<span class="pt">Engineering autonomous LLM-based desktop agents: A modular approach</span>in <span class="venue">Advances in Practical Applications of Agentic AI and Multi-Agent Systems, The PAAMS Collection</span>, Cham: Springer Nature Switzerland, 2027, pp. 377–388.</div></li>
+      <li><span class="vb">IWSDS 2026</span><div>L. Fumi, <span class="me">M. Bombieri</span>, S. Allievi, <em>et al.</em><span class="pt">ReflectOR: An LLM-based agent for post-operative surgical debriefing</span>in <span class="venue">The 16th International Workshop on Spoken Dialogue Systems</span>, ACL-anthology, 2026.</div></li>
+      <li><span class="vb">CLiC-it 2025</span><div><span class="me">M. Bombieri</span>, S. P. Ponzetto, and M. Rospocher.<span class="pt">Do LLMs authentically represent affective experiences of people with disabilities on social media?</span>in <span class="venue">Proceedings of the Eleventh Italian Conference on Computational Linguistics (CLiC-it 2025), Cagliari, Italy, September 24-26, 2025</span>, ser. CEUR Workshop Proceedings, vol. 4112, CEUR-WS.org, 2025. <a class="lnk" href="https://ceur-ws.org/Vol-4112/8_main_long.pdf" target="_blank" rel="noopener">PDF ↗</a></div></li>
+      <li><span class="vb">L2M @ ACL 2025</span><div><span class="me">M. Bombieri</span>, S. P. Ponzetto, and M. Rospocher.<span class="pt">Do LLMs dream of ontologies?</span>in <span class="venue">The First Workshop on Large Language Model Memorization at ACL</span>, 2025.</div></li>
+      <li><span class="vb">AIxHEART 2025</span><div>J. Greer, S. Powers, F. Schimanke, <em>et al.</em><span class="pt">Message from the program chairs: AIxHEART 2025</span>in <span class="venue">2025 Artificial Intelligence x Humanities, Education, and Art (AIxHEART)</span>, 2025. <a class="lnk" href="https://doi.org/10.1109/AIxHEART65685.2025.00006" target="_blank" rel="noopener">DOI ↗</a></div></li>
+      <li><span class="vb">SIU 2023</span><div>S. Kütük, <span class="me">M. Bombieri</span>, D. Dall'Alba, P. Fiorini, and D. Sarikaya.<span class="pt">Automatic surgical caption generation in nephrectomy surgery videos</span>in <span class="venue">31st Signal Processing and Communications Applications Conference, SIU 2023, Istanbul, Turkey, July 5-8, 2023</span>, IEEE, 2023, pp. 1–4. <a class="lnk" href="https://doi.org/10.1109/SIU59756.2023.10223890" target="_blank" rel="noopener">DOI ↗</a></div></li>
+      <li><span class="vb">LREC 2022</span><div><span class="me">M. Bombieri</span>, M. Rospocher, S. P. Ponzetto, and P. Fiorini.<span class="pt">The robotic surgery procedural framebank</span>in <span class="venue">Proceedings of the Thirteenth Language Resources and Evaluation Conference, LREC 2022, Marseille, France, 20-25 June 2022</span>, N. Calzolari, F. Béchet, P. Blache, <em>et al.</em>, Eds., European Language Resources Association, 2022, pp. 3950–3959. <a class="lnk" href="https://aclanthology.org/2022.lrec-1.420" target="_blank" rel="noopener">ACL ↗</a></div></li>
+      <li><span class="vb">arXiv 2022</span><div>C. Hung, T. Green, R. Litschko, <em>et al.</em><span class="pt">ZusammenQA: Data augmentation with specialized models for cross-lingual open-retrieval question answering system</span>vol. abs/2205.14981, 2022. arXiv: 2205.14981. <a class="lnk" href="https://doi.org/10.48550/ARXIV.2205.14981" target="_blank" rel="noopener">DOI ↗</a></div></li>
+      <li><span class="vb">AIRO 2022</span><div>D. Meli, <span class="me">M. Bombieri</span>, D. Dall'Alba, and P. Fiorini.<span class="pt">Inductive learning of surgical task knowledge from intra-operative expert feedback (short paper)</span>in <span class="venue">Proceedings of the 9th Italian Workshop on Artificial Intelligence and Robotics co-located with the 21th International Conference of the Italian Association for Artificial Intelligence, AIRO@AI*IA 2022, Udine, Italy, November 30, 2022</span>, S. M. Anzalone, G. Beraldo, L. Buoncompagni, A. Castellini, and A. Finzi, Eds., ser. CEUR Workshop Proceedings, vol. 3417, CEUR-WS.org, 2022, pp. 48–54. <a class="lnk" href="https://ceur-ws.org/Vol-3417/short7.pdf" target="_blank" rel="noopener">PDF ↗</a></div></li>
+      <li><span class="vb">IROS 2020</span><div><span class="me">M. Bombieri</span>, D. Dall'Alba, S. Ramesh, G. Menegozzo, C. Schneider, and P. Fiorini.<span class="pt">Joints-space metrics for automatic robotic surgical gestures classification</span>in <span class="venue">IEEE/RSJ International Conference on Intelligent Robots and Systems, IROS 2020, Las Vegas, NV, USA, October 24, 2020 - January 24, 2021</span>, IEEE, 2020, pp. 3061–3066. <a class="lnk" href="https://doi.org/10.1109/IROS45743.2020.9341094" target="_blank" rel="noopener">DOI ↗</a></div></li>
+    </ol></div>
+  </div>
+
+  <div class="pubgroup" data-g="chapter">
+    <h3>Book chapters</h3>
+    <div class="panel"><p>Dr. Marco Bombieri contributed to the book <em>Towards Autonomous Robotic Surgery: Results of the ERC-ADG Project ARS</em> (<a href="https://doi.org/10.1007/978-3-032-04247-7" target="_blank" rel="noopener">doi.org/10.1007/978-3-032-04247-7</a>) (Springer, 2026), by authoring and co-authoring the following four chapters:</p>
+    <ol class="pubs">
+      <li><span class="vb">Springer</span><div><span class="me">M. Bombieri</span>.<span class="pt">Learning surgical procedures from text</span>in <span class="venue">Towards Autonomous Robotic Surgery: Results of the ERC-ADG project ARS</span>, P. Fiorini, Ed. Cham: Springer Nature Switzerland, 2026, pp. 19–43, ISBN: 978-3-032-04247-7. <a class="lnk" href="https://doi.org/10.1007/978-3-032-04247-7_2" target="_blank" rel="noopener">DOI ↗</a></div></li>
+      <li><span class="vb">Springer</span><div><span class="me">M. Bombieri</span>.<span class="pt">Towards surgical task planning from text</span>in <span class="venue">Towards Autonomous Robotic Surgery: Results of the ERC-ADG project ARS</span>, P. Fiorini, Ed. Cham: Springer Nature Switzerland, 2026, pp. 69–79, ISBN: 978-3-032-04247-7. <a class="lnk" href="https://doi.org/10.1007/978-3-032-04247-7_4" target="_blank" rel="noopener">DOI ↗</a></div></li>
+      <li><span class="vb">Springer</span><div>P. Fiorini and <span class="me">M. Bombieri</span>.<span class="pt">Conclusions</span>in <span class="venue">Towards Autonomous Robotic Surgery: Results of the ERC-ADG project ARS</span>, P. Fiorini, Ed. Cham: Springer Nature Switzerland, 2026, pp. 313–318, ISBN: 978-3-032-04247-7. <a class="lnk" href="https://doi.org/10.1007/978-3-032-04247-7_16" target="_blank" rel="noopener">DOI ↗</a></div></li>
+      <li><span class="vb">Springer</span><div>E. Tagliabue and <span class="me">M. Bombieri</span>.<span class="pt">The cognitive architecture</span>in <span class="venue">Towards Autonomous Robotic Surgery: Results of the ERC-ADG project ARS</span>, P. Fiorini, Ed. Cham: Springer Nature Switzerland, 2026, pp. 177–187, ISBN: 978-3-032-04247-7. <a class="lnk" href="https://doi.org/10.1007/978-3-032-04247-7_8" target="_blank" rel="noopener">DOI ↗</a></div></li>
+    </ol></div>
+  </div>
+
+  <div class="pubgroup" data-g="editorial">
+    <h3>Editorial messages</h3>
+    <div class="panel"><ol class="pubs">
+      <li><span class="vb">AIxHEART 2025</span><div>J. Greer, S. Powers, F. Schimanke, <em>et al.</em><span class="pt">Message from the program chairs: AIxHEART 2025</span>in <span class="venue">2025 Artificial Intelligence x Humanities, Education, and Art (AIxHEART)</span>, 2025. <a class="lnk" href="https://doi.org/10.1109/AIxHEART65685.2025.00006" target="_blank" rel="noopener">DOI ↗</a></div></li>
+    </ol></div>
+  </div>
+</section>
+
+<!-- ===================== EDUCATION ===================== -->
+<section id="education">
+  <h2>Education</h2>
+  <h3>Main education</h3>
+  <div class="panel">
+    <div class="row">
+      <div class="date">10/2019 – 07/2023</div>
+      <div>
+        <div class="title">Europaeus Ph.D. in Computer Science</div>
+        <div class="sub">University of Verona, Italy</div>
+        <div class="meta"><b>Thesis title:</b> <em>Automatic extraction of robotic surgery actions from text and kinematic data</em> (224 pages)</div>
+        <div class="meta"><b>Advisors:</b> Prof. Paolo Fiorini and Prof. Marco Rospocher</div>
+        <div class="meta"><b>Thesis reviewers:</b> Dr. Chiara Ghidini (Fondazione Bruno Kessler), Prof. Myra Spiliopoulou (Otto-von-Guericke-Universität Magdeburg)</div>
+        <div class="meta"><b>Thesis committee:</b> Prof. Paolo Fiorini (University of Verona), Prof. Marco Rospocher (University of Verona), Dr. Chiara Ghidini (Fondazione Bruno Kessler), Prof. Simone Paolo Ponzetto (University of Mannheim)</div>
+      </div>
+    </div>
+    <div class="row">
+      <div class="date">10/2017 – 11/2019</div>
+      <div>
+        <div class="title">Master's degree in Engineering and Computer Science</div>
+        <div class="sub">University of Verona, Italy</div>
+        <div class="meta"><b>Grade:</b> 110/110 cum Laude</div>
+        <div class="meta"><b>Advisors:</b> Prof. Paolo Fiorini and Dr. Diego Dall'Alba</div>
+      </div>
+    </div>
+    <div class="row">
+      <div class="date">10/2014 – 11/2017</div>
+      <div>
+        <div class="title">Bachelor's degree in Computer Science</div>
+        <div class="sub">University of Verona, Italy</div>
+        <div class="meta"><b>Grade:</b> 108/110</div>
+        <div class="meta"><b>Advisor:</b> Prof. Paolo Fiorini</div>
+      </div>
+    </div>
+  </div>
+  <h3>Other in education</h3>
+  <div class="panel">
+    <div class="row">
+      <div class="date">09/2022</div>
+      <div>
+        <div class="title">Mediterranean Machine-Learning Summer School</div>
+        <div class="sub">University of Milano Bicocca, Italy</div>
+        <div class="meta"><b>Organizers:</b> University of Milano Bicocca and Google DeepMind</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== EXPERIENCE ===================== -->
+<section id="experience">
+  <h2>Research Experience</h2>
+  <div class="panel">
+    <div class="row">
+      <div class="date">10/2025 – today</div>
+      <div>
+        <div class="title">Assistant Professor (RTD-A) <span class="badge">Current</span></div>
+        <div class="sub">Information Engineering and Computer Science, University of Trento, Italy</div>
+        <div class="meta"><b>Main research:</b> LLM-based Agentic AI</div>
+        <div class="tags"><span class="tag">Agentic AI</span><span class="tag">Generative AI</span><span class="tag">LLMs</span><span class="tag">NLP</span></div>
+      </div>
+    </div>
+    <div class="row">
+      <div class="date">02/2024 – 10/2025</div>
+      <div>
+        <div class="title">Postdoctoral Researcher</div>
+        <div class="sub">Computer Science, University of Verona, Italy</div>
+        <div class="meta"><b>Main research:</b> Detecting bias and stereotypes in LLMs</div>
+        <div class="tags"><span class="tag">Generative AI</span><span class="tag">LLMs</span><span class="tag">NLP</span></div>
+      </div>
+    </div>
+    <div class="row">
+      <div class="date">01/2025 – 05/2025</div>
+      <div>
+        <div class="title">Postdoctoral Fellow</div>
+        <div class="sub">Data and Web Science Group, University of Mannheim, Germany</div>
+        <div class="meta"><b>Main research:</b> LLMs' jailbreaking and safety guards development</div>
+        <div class="tags"><span class="tag">Generative AI</span><span class="tag">LLMs</span><span class="tag">NLP</span></div>
+      </div>
+    </div>
+    <div class="row">
+      <div class="date">07/2023 – 12/2023</div>
+      <div>
+        <div class="title">Postdoctoral Researcher</div>
+        <div class="sub">ALTAIR Robotics Laboratory, University of Verona, Italy, and Orthokey SRL</div>
+        <div class="meta"><b>Main research:</b> Analysis of memorization of ontologies by LLMs</div>
+        <div class="tags"><span class="tag">Generative AI</span><span class="tag">Ontologies</span></div>
+      </div>
+    </div>
+    <div class="row">
+      <div class="date">01/2022 – 05/2022</div>
+      <div>
+        <div class="title">Visiting PhD Candidate</div>
+        <div class="sub">Data and Web Science Group, University of Mannheim, Germany</div>
+        <div class="tags"><span class="tag">AI</span><span class="tag">NLP</span></div>
+      </div>
+    </div>
+    <div class="row">
+      <div class="date">10/2019 – 07/2023</div>
+      <div>
+        <div class="title">Ph.D. Candidate in Computer Science</div>
+        <div class="sub">ALTAIR Robotics Laboratory, University of Verona, Italy</div>
+        <div class="meta"><b>Main research:</b> Development of a pipeline for task planning from procedural natural language text</div>
+        <div class="tags"><span class="tag">NLP</span><span class="tag">Robotics</span><span class="tag">Knowledge Extraction</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== TEACHING ===================== -->
+<section id="teaching">
+  <h2>Teaching Experience</h2>
+  <div class="panel">
+    <div class="row">
+      <div class="date">A.Y. 2026–2027</div>
+      <div>
+        <div class="title">Artificial Intelligence in Medicine</div>
+        <div class="sub">Department of Medicine and Health Sciences, University of Trento, Italy</div>
+        <div class="meta"><b>Role:</b> Temporary professor, 5 hours</div>
+      </div>
+    </div>
+    <div class="row">
+      <div class="date">A.Y. 2026–2027</div>
+      <div>
+        <div class="title">Software Engineering</div>
+        <div class="sub">Department of Information Engineering and Computer Science, University of Trento, Italy</div>
+        <div class="meta"><b>Role:</b> Temporary professor, 24 hours</div>
+      </div>
+    </div>
+    <div class="row">
+      <div class="date">A.Y. 2026–2027</div>
+      <div>
+        <div class="title">Autonomous Software Agents</div>
+        <div class="sub">Department of Information Engineering and Computer Science, University of Trento, Italy</div>
+        <div class="meta"><b>Role:</b> Temporary professor, 10 hours</div>
+      </div>
+    </div>
+    <div class="row">
+      <div class="date">A.Y. 2025–2026</div>
+      <div>
+        <div class="title">Autonomous Software Agents</div>
+        <div class="sub">Department of Information Engineering and Computer Science, University of Trento, Italy</div>
+        <div class="meta"><b>Role:</b> Temporary professor, 10 hours</div>
+      </div>
+    </div>
+    <div class="row">
+      <div class="date">A.Y. 2024–2025</div>
+      <div>
+        <div class="title">Introduction to Data Science</div>
+        <div class="sub">School of Business Informatics and Mathematics, University of Mannheim, Germany</div>
+        <div class="meta"><b>Role:</b> Teaching assistant, 30 hours</div>
+      </div>
+    </div>
+    <div class="row">
+      <div class="date">A.Y. 2024–2025</div>
+      <div>
+        <div class="title">Ethical development of LLMs</div>
+        <div class="sub">Cycle of seminars at the University of Mannheim, Germany</div>
+        <div class="meta"><b>Role:</b> Expert Speaker, 3 hours</div>
+      </div>
+    </div>
+    <div class="row">
+      <div class="date">A.Y. 2024–2025</div>
+      <div>
+        <div class="title">Social Media Technologies (Informatics)</div>
+        <div class="sub">Department of Languages and Foreign Literatures, University of Verona, Italy</div>
+        <div class="meta"><b>Role:</b> Temporary professor and coordinator, 32 hours</div>
+      </div>
+    </div>
+    <div class="row">
+      <div class="date">A.Y. 2023–2024</div>
+      <div>
+        <div class="title">Social Media Technologies (Informatics)</div>
+        <div class="sub">Department of Languages and Foreign Literatures, University of Verona, Italy</div>
+        <div class="meta"><b>Role:</b> Temporary professor and coordinator, 32 hours</div>
+      </div>
+    </div>
+    <div class="row">
+      <div class="date">A.Y. 2023–2024</div>
+      <div>
+        <div class="title">Digital accessibility, design and multimedia technologies for the web and social media</div>
+        <div class="sub">Department of Languages and Foreign Literatures, University of Verona, Italy</div>
+        <div class="meta"><b>Role:</b> Expert Speaker, 12 hours</div>
+      </div>
+    </div>
+    <div class="row">
+      <div class="date">2019 – 2022</div>
+      <div>
+        <div class="title">Computer Programming with laboratory</div>
+        <div class="sub">Department of Computer Science, University of Verona, Italy</div>
+        <div class="meta"><b>Role:</b> Teaching assistant, ~40 hours/year</div>
+      </div>
+    </div>
+  </div>
+
+  <h3>Thesis and internship supervision</h3>
+  <div class="panel">
+    <div class="row">
+      <div class="date">Ongoing</div>
+      <div>
+        <ul class="list">
+          <li><strong>Ioan Gabriel Duta</strong>, Internship together with REPLY Blue.<br><span class="sub">Level: Internship</span></li>
+          <li><strong>Donald Gera</strong>, Master's degree in Artificial Intelligence Systems, University of Trento, together with Prof. Paolo Giorgini and Dr. Marco Robol.<br><span class="sub">Level: Master's degree and Internship</span></li>
+          <li><strong>Alfonso Maria Antognazzi Caraffa</strong>, Master's degree in Artificial Intelligence Systems, University of Trento, together with Prof. Paolo Giorgini.<br><span class="sub">Level: Master's degree and Internship</span></li>
+          <li><strong>Kevin Shimaj</strong>, Master's degree in Artificial Intelligence Systems, University of Trento, together with Prof. Paolo Giorgini.<br><span class="sub">Level: Master's degree and Internship</span></li>
+          <li><strong>Rimsha Afzal</strong>, Master's degree in Artificial Intelligence Systems, University of Trento, together with Prof. Paolo Giorgini.<br><span class="sub">Level: Master's degree and Internship</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="row">
+      <div class="date">2026</div>
+      <div>
+        <ul class="list">
+          <li><strong>Daniele Bordignon</strong>, Master's degree in Artificial Intelligence Systems, University of Trento, together with Prof. Paolo Giorgini. Title: <em>NeuroReflectOR: An LLM-Based System for the Postoperative Review of Intraoperative Cognitive Assessment in Awake Neurosurgery</em><br><span class="sub">Level: Master's degree and Internship</span></li>
+          <li><strong>Federico Santin</strong>, Bachelor's degree in Computer Science, University of Trento, together with Prof. Paolo Giorgini and Dr. Marco Robol. Title: <em>Multi-Agent Systems for Medical Diagnosis: Enhancing Accuracy Through Persona-Based Dialogue Protocols</em><br><span class="sub">Level: Bachelor's degree</span></li>
+          <li><strong>Pietro Gasparini</strong>, Bachelor's degree in Computer Science, University of Trento, together with Prof. Paolo Giorgini and Dr. Marco Robol. Title: <em>Traduzione Text-to-SQL: Modello di traduzione di testo da linguaggio naturale a linguaggio SQL</em><br><span class="sub">Level: Bachelor's degree and Internship</span></li>
+          <li><strong>Filippo Alberto Mozzi</strong>, Bachelor's degree in Computer Science, University of Trento, together with Prof. Paolo Giorgini and Dr. Selene Tomassini. Title: <em>Analisi multidimensionale e predittiva nelle RSA trentine: un framework integrato per il monitoraggio della qualità e la previsione del carico assistenziale</em><br><span class="sub">Level: Bachelor's degree</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="row">
+      <div class="date">2025</div>
+      <div>
+        <ul class="list">
+          <li><strong>Letizia Zanetti</strong>, Bachelor's degree in Languages and Literatures for Publishing and Digital Media, University of Verona, together with Prof. Marco Rospocher<br><span class="sub">Level: Bachelor's degree</span></li>
+          <li><strong>Dondi Francesca</strong>, ESU - ARDSU Azienda regionale per il diritto allo studio, Verona<br><span class="sub">Level: Internship</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== PROJECTS ===================== -->
+<section id="projects">
+  <h2>Participation in Projects</h2>
+  <div class="panel">
+    <div class="row">
+      <div class="date">10/2026 – 10/2027</div>
+      <div>
+        <div class="title">Euregio Mobility Fund "Build with Agents" <span class="sub">(EUR 6.000)</span></div>
+        <div class="meta"><b>Main tasks:</b> Support mobility among master's students by organizing expert-led seminars with collaborative hackathons in Trento, Bolzano and Innsbruck.</div>
+        <div class="meta"><b>Role:</b> Principal Investigator for the University of Trento</div>
+        <div class="meta"><b>Partners:</b> Free University of Bozen, University of Trento and University of Innsbruck</div>
+      </div>
+    </div>
+    <div class="row">
+      <div class="date">10/2026 – 10/2027</div>
+      <div>
+        <div class="title">Euregio Mobility Fund "Cross-euregio education In AI for healthcare" <span class="sub">(EUR 6.000)</span></div>
+        <div class="meta"><b>Main tasks:</b> Support mobility among master's students by organizing expert-led seminars in AI in medicine.</div>
+        <div class="meta"><b>Role:</b> Project participant</div>
+        <div class="meta"><b>Partners:</b> Free University of Bozen, University of Trento and University of Innsbruck</div>
+      </div>
+    </div>
+    <div class="row">
+      <div class="date">01/2026 – 02/2026</div>
+      <div>
+        <div class="title">Digitalization and Innovation of Public Services (DIPS) Project <span class="sub">(EUR 10.336)</span></div>
+        <div class="sub">University of Trento, Fondazione Bruno Kessler and ClinicaDigitale</div>
+        <div class="meta"><b>Main tasks:</b> Technical evaluation of the ClinicaDigitale platform and strategic advisory on the effective adoption of AI</div>
+        <div class="meta"><b>Role:</b> Technical contributor</div>
+      </div>
+    </div>
+    <div class="row">
+      <div class="date">12/2025 – 02/2026</div>
+      <div>
+        <div class="title">Digitalization and Innovation of Public Services (DIPS) Project <span class="sub">(EUR 23.604)</span></div>
+        <div class="sub">University of Trento, Fondazione Bruno Kessler and Provincia Autonoma di Trento</div>
+        <div class="meta"><b>Main tasks:</b> Agentic AI systems for intelligent document processing</div>
+        <div class="meta"><b>Role:</b> Technical contributor</div>
+      </div>
+    </div>
+    <div class="row">
+      <div class="date">02/2024 – today</div>
+      <div>
+        <div class="title">"Inclusive humanities" Project</div>
+        <div class="sub">Italian Ministry for Universities and Research "University Departments of Excellence" Grant 2023-2027, University of Verona</div>
+        <div class="meta"><b>Main tasks:</b></div>
+        <ul>
+          <li>Analysis and mitigation of biases and stereotypes in LLMs</li>
+          <li>Design and development of agent-based systems to simulate diverse human personas or demographic categories</li>
+        </ul>
+        <div class="meta"><b>Role:</b> Contract holder</div>
+      </div>
+    </div>
+    <div class="row">
+      <div class="date">01/2025 – 05/2025</div>
+      <div>
+        <div class="title">"Gastwissenschaftlerprogramm Nachhaltigkeit" Project <span class="sub">(EUR ~7.000)</span></div>
+        <div class="sub">University of Mannheim</div>
+        <div class="meta"><b>Main tasks:</b></div>
+        <ul><li>Jailbreaking LLMs and developing corrective AI guards</li></ul>
+        <div class="meta"><b>Role:</b> Fellowship holder</div>
+      </div>
+    </div>
+    <div class="row">
+      <div class="date">10/2019 – 12/2024</div>
+      <div>
+        <div class="title">EXCELLENCE SCIENCE European Research Council (ERC) A.R.S. "Autonomous Robotic Surgery" Project</div>
+        <div class="sub">ID Grant: 742671</div>
+        <div class="meta"><b>Main tasks:</b></div>
+        <ul>
+          <li>Analysis of the degree of memorization of ontologies and knowledge graphs in LLMs</li>
+          <li>Development of a language model-based pipeline to automate the workflow in the operating room</li>
+        </ul>
+        <div class="meta"><b>Role:</b> PhD Fellowship holder</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== SKILLS ===================== -->
+<section id="skills">
+  <h2>Main Technical Skills</h2>
+  <div class="grid2">
+    <div class="panel pad skill">
+      <h4>NLP &amp; LLM Development</h4>
+      <ul>
+        <li>Pretraining, fine-tuning, and adaptation of (Large) Language Models</li>
+        <li>Prompt engineering, instruction tuning, low-resource &amp; few-shot learning</li>
+        <li>Retrieval-Augmented Generation (RAG), agent-based LLM architectures, multi-agent interaction</li>
+        <li>Evaluation of generative models (automatic + human), controllability, robustness</li>
+        <li>Multi-agent systems and LLM-based agents</li>
+        <li>Alignment techniques, including reinforcement learning from human feedback (RLHF)</li>
+      </ul>
+    </div>
+    <div class="panel pad skill">
+      <h4>Fairness, Bias &amp; Ethics in NLP</h4>
+      <ul>
+        <li>Bias identification and mitigation in language models</li>
+        <li>Stereotype measurement and intervention techniques</li>
+        <li>Persona modeling and ethical considerations in human-likeness simulation</li>
+      </ul>
+    </div>
+    <div class="panel pad skill">
+      <h4>Programming &amp; ML Frameworks</h4>
+      <div class="pills">
+        <span class="pill">Python</span><span class="pill">PyTorch</span><span class="pill">TensorFlow</span><span class="pill">NumPy</span><span class="pill">Scikit-learn</span><span class="pill">JAX</span>
+      </div>
+    </div>
+    <div class="panel pad skill">
+      <h4>Tools &amp; Infrastructure</h4>
+      <div class="pills">
+        <span class="pill">Hugging Face Transformers &amp; Hub</span><span class="pill">Jupyter</span><span class="pill">Docker</span><span class="pill">Git</span><span class="pill">FastAPI</span><span class="pill">LangChain</span><span class="pill">OpenAI API</span><span class="pill">Weights &amp; Biases</span><span class="pill">MLflow</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== ROLES & AWARDS ===================== -->
+<section id="activities">
+  <h2>Service and Roles</h2>
+
+  <h3>Institutional roles</h3>
+  <div class="panel">
+    <div class="row"><div class="date">01/2026 – current</div><div>International collaborator of the Medical Robotics and Computer Assisted Surgery Lab, <strong>Harvard Medical School</strong>, Boston (<a href="https://mrcaslab.hsites.harvard.edu/people/marco-bombieri-phd" target="_blank" rel="noopener">profile</a>)</div></div>
+    <div class="row"><div class="date">10/2025 – current</div><div>Member of the Teaching Committee for Information Engineering and Computer Science, <strong>University of Trento</strong>, Italy</div></div>
+    <div class="row"><div class="date">10/2024 – current</div><div>Member of the DAIH Research Centre, Verona, Italy</div></div>
+    <div class="row"><div class="date">10/2023 – 02/2026</div><div>Member of the Teaching Committee for Foreign Languages and Literatures, <strong>University of Verona</strong>, Italy</div></div>
+    <div class="row"><div class="date">—</div><div>Member of the ALTAIR Robotics Laboratory, Verona, Italy</div></div>
+  </div>
+
+  <h3>Membership of Ph.D. examination committees</h3>
+  <div class="panel">
+    <div class="row"><div class="date">2026</div><div>Dr. Iftikhar Muhammad, <em>Firm-specific news sentiment and short-Horizon risk-adjusted return predictability: Evidence from large language models</em><br><span class="sub">Doctoral Program in Economics and Finance, University of Verona</span></div></div>
+  </div>
+
+  <h3>Journal editorial board</h3>
+  <div class="panel">
+    <ul class="list">
+      <li>Guest Editor of the Special Issue <a href="https://www.frontiersin.org/research-topics/77438/llms-for-equitable-education-systems" target="_blank" rel="noopener">"LLMs for Equitable Education Systems"</a> of Frontiers in Artificial Intelligence, 2026</li>
+      <li>Guest Editor of the Special Issue "Efficient and Scalable NLP Models for Real-World Applications" of MDPI Electronics, 2026 <span class="soon">to appear</span></li>
+    </ul>
+  </div>
+
+  <h3>Organization experience</h3>
+  <div class="panel">
+    <ul class="list">
+      <li>Co-chair of the special track on "Knowledge and Natural Language Processing" (KNLP) at the 42nd ACM SIGAPP Symposium On Applied Computing (ACM-SAC2027): <a href="https://knlp-sac.github.io/2027/" target="_blank" rel="noopener">knlp-sac.github.io/2027</a></li>
+      <li>Co-chair of the special track on "Knowledge and Natural Language Processing" (KNLP) at the 41st ACM SIGAPP Symposium On Applied Computing (ACM-SAC2026): <a href="https://knlp-sac.github.io/2026/" target="_blank" rel="noopener">knlp-sac.github.io/2026</a></li>
+      <li>Co-chair of the special track on "Knowledge and Natural Language Processing" (KNLP) at the 40th ACM SIGAPP Symposium On Applied Computing (ACM-SAC2025): <a href="https://knlp-sac.github.io/2025/" target="_blank" rel="noopener">knlp-sac.github.io/2025</a></li>
+      <li>Program co-chair of the International Conference on AI x Humanities, Education, and Art (AIxHEArt-2025), Laguna Hills, CA, United States, October 1-3, 2025: <a href="https://ieeexplore.ieee.org/document/11498677" target="_blank" rel="noopener">ieeexplore.ieee.org/document/11498677</a></li>
+      <li>Chair of the Workshop "Applying Surgical Data Science in Robotic Surgery" at The Hamlyn Symposium on Medical Robotics at Imperial College London, 25th – 28th June 2024</li>
+      <li>Co-organizer of the doctoral school "COSER: Commonsense reasoning in surgical robotics", 2nd–5th May 2022, Verona, Italy</li>
+    </ul>
+  </div>
+
+  <h3>Review experience</h3>
+  <div class="panel">
+    <div class="row"><div class="date">Journals</div><div><em>Discover Artificial Intelligence (Springer); Journal of Artificial Intelligence Research; ACM Transactions of Software Engineering and Methodology (ACM); Artificial Intelligence Journal (Elsevier); npj Digital Medicine (Nature); npj Health Systems (Nature); Scientific Reports (Nature); Artificial Intelligence Review (Springer); Engineering Applications of Artificial Intelligence (Elsevier); Knowledge-based Systems (Elsevier); IEEE Transactions on Medical Robotics and Bionics (IEEE); Journal of Medical Systems (Springer); Social Network Analysis and Mining (Springer); Natural Language Processing Journal (Springer); Computers in Biology and Medicine (Elsevier); Artificial Intelligence in Medicine (Elsevier); International Journal of Surgery Open (Elsevier); Journal of Medical Artificial Intelligence (AME); International Journal of Computer-Assisted Radiology and Surgery (Springer)</em></div></div>
+    <div class="row"><div class="date">PC Member</div><div><em>ACM FAccT'27, AI-and-the-selves@NeurIPS'26, AgenticDev@ASE'26, EKAW'26, AIUCD'26, ECIR'26, Equinocs'26, ARR'25, L2ML@ACL'25, ECAI'25, GenAIK@COLING'25, AIUCD'25, IEEE-AIxHEART'25, ECAI'24, EKAW'24, KNLP@ACM-SAC'24, IEEE-AIxHEART'24, KNLP@ACM-SAC'23</em></div></div>
+    <div class="row"><div class="date">Reviewer</div><div><em>IEEE-IROS'24, LOD'24</em></div></div>
+  </div>
+
+  <h3>Presentations at international conferences</h3>
+  <div class="panel">
+    <div class="row"><div class="date">15/09/2026</div><div>Twelfth Italian Conference on Computational Linguistics, Palermo, Italy, September 14–16, 2026.<br><em>The Dangerous Effects of a Frustratingly Easy LLMs Jailbreak Attack</em></div></div>
+    <div class="row"><div class="date">25/09/2025</div><div>Eleventh Italian Conference on Computational Linguistics, Cagliari, Italy, September 24–26, 2025.<br><em>Do LLMs Authentically Represent Affective Experiences of People with Disabilities on Social Media?</em></div></div>
+    <div class="row"><div class="date">30/11/2022</div><div>9th Italian Workshop on Artificial Intelligence and Robotics, Udine, Italy, November 30, 2022.<br><em>Inductive Learning of Surgical Task Knowledge from Intra-Operative Expert Feedback.</em></div></div>
+    <div class="row"><div class="date">23/06/2022</div><div>Thirteenth Language Resources and Evaluation Conference, Marseille, France, June 20–25, 2022.<br><em>The Robotic Surgery Procedural Framebank.</em></div></div>
+    <div class="row"><div class="date">27/10/2020</div><div>International Conference on Intelligent Robots and Systems, Las Vegas, NV, USA and Virtual Conference, October 25–29, 2020.<br><em>Joints-Space Metrics for Automatic Robotic Surgical Gestures Classification.</em></div></div>
+  </div>
+
+  <h3>Invited talks</h3>
+  <div class="panel">
+    <div class="row"><div class="date">23/06/2026</div><div>Invited speaker at <em>Navigating Disinformation in the Age of AI</em>, the final conference of the HYBRIDS project, organized by Fondazione Bruno Kessler, Trento, Italy</div></div>
+    <div class="row"><div class="date">26/05/2026</div><div>Invited speaker at the closing round table of the "Digitalization and Innovation of Public Services" (DIPS) project, funded by the European Union under the NextGenerationEU Programme. I contributed to the DIPS project by working with two organizations: the Autonomous Province of Trento (PAT) and the startup ClinicaDigitale. Following the event, ClinicaDigitale was acquired by Pharmaservice.</div></div>
+    <div class="row"><div class="date">16–17/04/2026</div><div>2nd EUSAiR Co-Creation Workshop, European Commission, Brussels</div></div>
+    <div class="row"><div class="date">25/11/2025</div><div>Invited speaker at the Trentino Digital Bridge, Confindustria di Trento, Italy</div></div>
+    <div class="row"><div class="date">06/05/2025</div><div>Invited speaker at the Center for Artificial Intelligence and Data Science (CAIDAS), University of Würzburg, Germany</div></div>
+    <div class="row"><div class="date">28/04/2025</div><div>Invited speaker at the University of Hamburg's Colloquium (Data Science Group), Germany</div></div>
+    <div class="row"><div class="date">15/04/2025</div><div>Invited speaker at the University of Hamburg's Colloquium (Language Technology Group), Germany</div></div>
+    <div class="row"><div class="date">25/06/2024</div><div>Invited speaker at Hamlyn Symposium on Medical Robotics, Imperial College of London, England</div></div>
+    <div class="row"><div class="date">15/12/2023</div><div>Department of Mathematical, Physical and Computer Sciences, University of Parma, Italy</div></div>
+    <div class="row"><div class="date">01/03/2022</div><div>Data and Web Science Group, University of Mannheim, Germany</div></div>
+  </div>
+
+  <div class="grid2">
+    <div>
+      <h3>Abroad research stays</h3>
+      <div class="panel">
+        <div class="row"><div class="date">01/2025 – 05/2025</div><div>DWS Group, University of Mannheim, Germany</div></div>
+        <div class="row"><div class="date">01/2022 – 05/2022</div><div>DWS Group, University of Mannheim, Germany</div></div>
+      </div>
+    </div>
+    <div>
+      <h3>Collaborations with companies</h3>
+      <div class="panel">
+        <ul class="list">
+          <li>VA Boston Health Care, Boston, USA</li>
+          <li>Provincia Autonoma di Trento, Trento</li>
+          <li>Cosman Cost Management, Trento</li>
+          <li>Trentino Data Mine, S.r.l., Trento</li>
+          <li>NeedleEye Robotics, S.r.l., Verona</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <h3>Third mission and scientific dissemination</h3>
+  <div class="panel">
+    <ul class="list">
+      <li>ICT Magazine Article: <a href="https://www.ictsecuritymagazine.com/articoli/agenti-autonomi/" target="_blank" rel="noopener">"Agenti autonomi, rischi sistemici: la nuova frontiera della cybersicurezza in Italia"</a></li>
+    </ul>
+  </div>
+
+  <h3>Media coverage</h3>
+  <div class="panel pad">
+    <p>The research study <em>Le voci dell'inclusione</em>, which resulted in a co-authored publication in <em>IUL Research</em>, attracted attention from major Italian national media, contributing to the public debate on inclusive education and disability.</p>
+    <p><strong>Selected media coverage:</strong>
+      <a href="https://www.lastampa.it/speciale/scienza/galassiamente/2025/11/18/news/le_voci_dell_inclusione_esperienze_a_confronto-15400898/" target="_blank" rel="noopener"><em>La Stampa</em></a> (18/11/2025);
+      <em>Rai Radio 3 – Fahrenheit</em> (17/11/2025);
+      <a href="https://www.avvenire.it/attualita/sos-inclusione-un-prof-su-tre-vorrebbe-classi-speciali-per-gli-studenti-disabili_100898" target="_blank" rel="noopener"><em>Avvenire</em></a> (14/11/2025);
+      <a href="https://www.ilfattoquotidiano.it/2025/11/14/inclusione-scolastica-classi-speciali-disabilita-news/8194486/" target="_blank" rel="noopener"><em>Il Fatto Quotidiano</em></a> (14/11/2025);
+      <a href="https://www.vita.it/le-classi-speciali-favorevole-piu-di-un-insegnante-su-quattro/" target="_blank" rel="noopener"><em>Vita</em></a> (14/11/2025);
+      <a href="https://www.univrmagazine.it/2025/12/02/le-voci-dellinclusione/" target="_blank" rel="noopener"><em>UniVR Magazine</em></a> (02/12/2025).</p>
+  </div>
+</section>
+
+
+<!-- ===================== AWARDS ===================== -->
+<section id="awards">
+  <h2>Awards</h2>
+  <div class="panel">
+    <ul class="list">
+      <li>European Commission Horizon Europe <strong>MSCA'2024 Seal of Excellence</strong></li>
+      <li>Best reviewer award (March 2024) (Journal of Medical Artificial Intelligence)</li>
+      <li>Springer Nature's Reviewing Editor Recognition</li>
+      <li>Association for Computing Machinery (ACM) Complimentary Professional Membership</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ===================== CONTACT ===================== -->
+<section id="contact">
+  <h2>Contact</h2>
+  <div class="contact">
+    <a class="cbtn js-mail" href="#contact">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+      Send me an email</a>
+    <a class="cbtn" href="https://www.linkedin.com/in/marco-bombieri-622169219/" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.75h4V21H3V9.75Zm6.5 0h3.8v1.55h.06c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.77 2.65 4.77 6.1V21h-4v-4.98c0-1.19-.02-2.72-1.66-2.72-1.66 0-1.92 1.3-1.92 2.63V21h-4V9.75Z"/></svg>
+      Connect on LinkedIn</a>
+  </div>
+  <div class="grid2" style="margin-top:22px">
+    <div>
+      <div class="sub">Affiliation</div>
+      <div class="title">Department of Information Engineering and Computer Science (DISI)</div>
+      <div>University of Trento, Italy · <a href="https://webapps.unitn.it/du/en/Persona/PER0301806/Didattica" target="_blank" rel="noopener">UniTN profile</a></div>
+    </div>
+    <div>
+      <div class="sub">Also at</div>
+      <div><a href="https://mrcaslab.hsites.harvard.edu/people/marco-bombieri-phd" target="_blank" rel="noopener">Harvard MRCAS Lab</a> · <a href="https://metropolis.scienze.univr.it/team/" target="_blank" rel="noopener">ALTAIR@UniVR</a> · <a href="https://daih.eu/people/" target="_blank" rel="noopener">DAIH@UniVR</a></div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer><div class="inner">
+  <span>© <span id="yr">2026</span> Marco Bombieri, Ph.D.</span>
+  <span>Last updated: December 2026</span>
+</div></footer>
+
+<script>
+  // Publication filter and search
+  const groups = [...document.querySelectorAll(".pubgroup")];
+  const q = document.getElementById("q");
+  const countEl = document.getElementById("pubcount");
+  let kind = "all";
+  function apply() {
+    const term = q.value.trim().toLowerCase();
+    let n = 0;
+    groups.forEach(g => {
+      const groupOn = kind === "all" || g.dataset.g === kind;
+      let visible = 0;
+      g.querySelectorAll(".pubs li").forEach(li => {
+        const ok = groupOn && (!term || li.textContent.toLowerCase().includes(term));
+        li.hidden = !ok; if (ok) visible++;
+      });
+      g.hidden = visible === 0;
+      n += visible;
+    });
+    countEl.textContent = n + (n === 1 ? " item" : " items");
+  }
+  document.querySelectorAll(".toolbar button").forEach(b => b.addEventListener("click", () => {
+    document.querySelectorAll(".toolbar button").forEach(x => x.classList.remove("on"));
+    b.classList.add("on"); kind = b.dataset.f; apply();
+  }));
+  q.addEventListener("input", apply);
+  apply();
+
+  // Highlight the current section in the navigation
+  const links = [...document.querySelectorAll("nav a.l")];
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        links.forEach(a => a.classList.toggle("active", a.getAttribute("href") === "#" + e.target.id));
+      }
+    });
+  }, { rootMargin: "-40% 0px -55% 0px" });
+  document.querySelectorAll("main section").forEach(s => obs.observe(s));
+  // Email address is assembled only on click, so it never appears in the page text
+  document.querySelectorAll(".js-mail").forEach(a => a.addEventListener("click", e => {
+    e.preventDefault();
+    const u = ["bombieri", "marco"].join(""), d = ["gmail", "com"].join(".");
+    window.location.href = "mai" + "lto:" + u + "@" + d;
+  }));
+  document.getElementById("yr").textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
